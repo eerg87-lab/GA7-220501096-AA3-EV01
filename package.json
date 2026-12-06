@@ -1,0 +1,28 @@
+{
+  "name": "edward-reyes-aa3-ev01",
+  "version": "1.0.0",
+  "description": "Módulo web Evafirst/OLDDEUS — GA7-220501096-AA3-EV01",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "init-db": "node src/config/inicializarBaseDatos.js"
+  },
+  "keywords": [
+    "evafirst",
+    "olddeus",
+    "express",
+    "sqlite",
+    "sql.js",
+    "sena"
+  ],
+  "author": "Edward Enrique Reyes Galindo",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  }
+}

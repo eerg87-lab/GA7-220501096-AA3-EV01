@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evafirst · Módulo web AA3-EV01</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div>
+      <strong>Evafirst</strong>
+      <span class="marca-olddeus">operado con OLDDEUS</span>
+    </div>
+    <nav>
+      <a href="#inmuebles">Inmuebles</a>
+      <a href="#consulta">Consulta</a>
+      <a href="#panel">Panel asesor</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Módulo web de inmuebles y consultas</h1>
+      <p>
+        Codificación GA7-220501096-AA3-EV01 con Express.js, clases JavaScript (OOP)
+        y almacenamiento SQLite. Basado en el sitio Evafirst y el panel OLDDEUS.
+      </p>
+    </section>
+
+    <section id="inmuebles" class="bloque">
+      <h2>Inventario publicado</h2>
+      <form id="formFiltros" class="filtros">
+        <label>Zona
+          <input name="zona" type="search" placeholder="Kennedy, Suba, Bosa">
+        </label>
+        <label>Tipo
+          <select name="tipo">
+            <option value="">Todos</option>
+            <option value="apartamento">Apartamento</option>
+            <option value="casa">Casa</option>
+          </select>
+        </label>
+        <label>Operación
+          <select name="operacion">
+            <option value="">Todas</option>
+            <option value="venta">Venta</option>
+            <option value="arriendo">Arriendo</option>
+          </select>
+        </label>
+        <button type="submit">Buscar</button>
+      </form>
+      <p id="resumenInmuebles">Cargando…</p>
+      <div id="listaInmuebles" class="rejilla"></div>
+    </section>
+
+    <section id="consulta" class="bloque">
+      <h2>Enviar consulta o pedir visita</h2>
+      <form id="formConsulta" class="formulario">
+        <label>Nombre <input name="nombre" required></label>
+        <label>Correo <input name="correo" type="email" required></label>
+        <label>Teléfono <input name="telefono" type="tel"></label>
+        <label>Motivo
+          <select name="motivo" required>
+            <option value="">Selecciona</option>
+            <option value="visita">Agendar visita</option>
+            <option value="comprar">Quiero comprar</option>
+            <option value="arrendar">Quiero arrendar</option>
+            <option value="vender">Quiero vender</option>
+          </select>
+        </label>
+        <label>Inmueble (opcional)
+          <select name="inmuebleId" id="selectInmueble">
+            <option value="">Sin inmueble específico</option>
+          </select>
+        </label>
+        <label>Mensaje <textarea name="mensaje" required></textarea></label>
+        <button type="submit">Enviar consulta</button>
+      </form>
+      <p id="avisoConsulta" class="aviso" hidden></p>
+    </section>
+
+    <section id="panel" class="bloque">
+      <h2>Panel OLDDEUS (asesor)</h2>
+      <form id="formLogin" class="formulario">
+        <label>Correo <input name="correo" type="email" value="asesor@evafirst.com.co" required></label>
+        <label>Contraseña <input name="clave" type="password" value="Evafirst2026" required></label>
+        <button type="submit">Ingresar</button>
+      </form>
+      <p id="avisoLogin" class="aviso" hidden></p>
+      <div id="panelContenido" hidden>
+        <h3>Consultas recibidas</h3>
+        <div id="listaConsultas"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Diagonal 52C Sur 27-91, Bogotá · WhatsApp 321 330 1859 ·
+    Evidencia GA7-220501096-AA3-EV01
+  </footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>
